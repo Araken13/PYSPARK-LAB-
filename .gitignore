@@ -1,0 +1,24 @@
+# Desconsiderar tudo por padrão
+*
+
+# Exceções (arquivos a serem mantidos no controle de versão)
+!.gitignore
+!README.md
+!labs/
+
+# Ignorar o conteúdo interno da pasta labs por padrão, exceto os arquivos finalizados
+labs/*
+!labs/The_Notebook.ipynb
+!labs/pyspark_lab_colab.ipynb
+!labs/gabarito_estudos_pyspark.md
+
+# Ignorar pastas de sistema e datasets gigantescos explicitamente por segurança
+.git/
+.gemini/
+pyspark/
+*.csv
+*.png
+vttt.txt
+vttt_pt.txt
+local_pyspark_lab.py
+pyspark_lab_colab.py
