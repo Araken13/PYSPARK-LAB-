@@ -11,13 +11,13 @@ labs/*
 !labs/The_Notebook.ipynb
 !labs/pyspark_lab_colab.ipynb
 !labs/gabarito_estudos_pyspark.md
+!labs/dashboard_lastfm_local.png
+!labs/pyspark_pipeline.png
 
-# Ignorar pastas de sistema e datasets gigantescos explicitamente por segurança
+# Ignorar pastas de sistema e datasets gigantescos
 .git/
 .gemini/
 pyspark/
-*.csv
-*.png
 vttt.txt
 vttt_pt.txt
 local_pyspark_lab.py

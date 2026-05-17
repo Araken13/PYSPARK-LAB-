@@ -1,5 +1,7 @@
 # ⚡ PySpark Lab & Music Data Analysis (Last.fm)
 
+![Apache Spark Pipeline](./labs/pyspark_pipeline.png)
+
 Este repositório contém a suíte completa de notebooks de exercícios, análises práticas e documentação didática sobre processamento e análise de dados massivos distribuídos utilizando o **Apache Spark (PySpark)** e **Python**. 
 
 O objetivo do laboratório é extrair insights analíticos a partir do dataset de histórico de escutas de músicas da plataforma **Last.fm**, cruzando mais de **14.6 milhões de linhas** de reproduções com tabelas de gêneros de artistas.
@@ -10,9 +12,9 @@ O objetivo do laboratório é extrair insights analíticos a partir do dataset d
 
 O controle de versão deste repositório foi configurado de forma limpa para ignorar os gigabytes de dados brutos e manter exclusivamente os materiais de estudos finalizados na pasta `labs/`:
 
-*   📂 **[`labs/The_Notebook.ipynb`](./labs/The_Notebook.ipynb)**: Notebook oficial de exercícios do Coursera inteiramente preenchido com as soluções otimizadas em PySpark SQL (Query #0 a Query #9) e visualizações integradas via Matplotlib.
+*   📂 **[`labs/The_Notebook.ipynb`](./labs/The_Notebook.ipynb)**: Notebook oficial de exercícios do Coursera inteiramente preenchido com as soluções otimizadas em PySpark SQL (Query #0 a Query #9) com resolução de caminhos robusta e dinâmica.
 *   📂 **[`labs/pyspark_lab_colab.ipynb`](./labs/pyspark_lab_colab.ipynb)**: Notebook complementar e ricamente documentado em português. Explica conceitos de arquitetura interna do Spark, ideal para estudos futuros e revisões conceituais.
-*   📂 **[`labs/gabarito_estudos_pyspark.md`](./labs/gabarito_estudos_pyspark.md)**: Gabarito completo com as 10 perguntas teóricas de avaliação resolvidas e comentadas com base na arquitetura do Spark.
+*   📂 **[`labs/gabarito_estudos_pyspark.md`](./labs/gabarito_estudos_pyspark.md)**: Guia de auto-avaliação conceitual com todas as 10 perguntas do laboratório e explicações arquiteturais detalhadas para fixação sem respostas óbvias.
 
 ---
 
@@ -21,6 +23,11 @@ O controle de versão deste repositório foi configurado de forma limpa para ign
 As consultas foram distribuídas localmente e processadas na nuvem cruzando duas fontes de dados principais:
 1.  **`listenings.csv`** (1.09 GB | **14.650.594 linhas**): Histórico bruto contendo `user_id`, `track`, `artist`, `album` e `date`.
 2.  **`genre.csv`** (3.22 MB | **138.432 artistas**): Tabela relacional mapeando `artist` ao seu respectivo `genre` de música.
+
+### 📈 Distribuição de Gêneros Musicais Analisados
+Abaixo está o dashboard gerado a partir da distribuição analítica das escutas de música agregadas e ordenadas por gêneros:
+
+![Music Genre Distribution Dashboard](./labs/dashboard_lastfm_local.png)
 
 ---
 
@@ -41,9 +48,10 @@ No Apache Spark, as operações são divididas em:
 
 ---
 
-## 🛠️ Desafios Técnicos Resolvidos no Ambiente Local
+## 🛠️ Desafios Técnicos Resolvidos no Ambiente Local & Cloud
 
-Durante a homologação deste laboratório em ambiente Windows local, superamos os seguintes desafios:
+Durante a homologação deste laboratório em ambiente Windows local e no Google Colab, superamos os seguintes desafios:
+*   **Análise de Caminhos Dinâmicos (Colab / Drive)**: O autograder e diferentes atalhos do Drive podem nomear a pasta compartilhada de conjuntos de dados como `/content/drive/MyDrive/dataset/` ou `/content/drive/MyDrive/pyspark/`. Implementamos uma verificação dinâmica em Python (`os.path.exists`) para carregar o arquivo a partir da pasta correta de forma 100% robusta e automática!
 *   **Incompatibilidade de JVM**: Correção do erro `java.lang.UnsupportedClassVersionError` de classes compiladas para Java runtime atualizado, adaptando a versão estável do PySpark de `4.1.1` para `3.5.0` para total aderência ao Java 8 ativo do sistema.
 *   **Codec do Terminal Windows**: Tratamento de exceções `UnicodeEncodeError` ajustando os fluxos de saída padrão para UTF-8 (`sys.stdout.reconfigure(encoding='utf-8')`), suportando a correta impressão de caracteres especiais no prompt.
 
@@ -58,7 +66,7 @@ Para rodar os notebooks localmente ou no Google Colab, certifique-se de instalar
 pip install pyspark==3.5.0 matplotlib pandas
 ```
 
-Para o Google Colab, monte seu Google Drive e posicione a pasta compartilhada do dataset na raiz do Drive com o nome `pyspark`:
+Para o Google Colab, monte seu Google Drive e posicione a pasta compartilhada do dataset na raiz do Drive com o nome `dataset` ou `pyspark`:
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
